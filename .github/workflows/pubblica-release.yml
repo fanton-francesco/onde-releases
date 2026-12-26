@@ -17,8 +17,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          curl -fsSL -X POST -o dist/Onde.apk "https://temp.sh/YQFHU/Onde.apk"
-          curl -fsSL -X POST -o dist/version.json "https://temp.sh/AGNXO/version.json"
+          curl --http1.1 -fsSL -A "Mozilla/5.0" -X POST -o dist/Onde.apk "https://temp.sh/YQFHU/Onde.apk"
+          curl --http1.1 -fsSL -A "Mozilla/5.0" -X POST -o dist/version.json "https://temp.sh/AGNXO/version.json"
           echo "2d385f31c76271c6a3b11708e51a406e1188fbc8b8fca8888802d1c9f02cd0bc  dist/Onde.apk" | sha256sum -c -
           test "$(stat -c%s dist/Onde.apk)" = "19806198"
           cat dist/version.json
