@@ -25,14 +25,16 @@ jobs:
       - name: Aggiorna la release latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: fanton-francesco/onde-releases
         run: |
           set -euo pipefail
-          if gh release view latest > /dev/null 2>&1; then
-            gh release upload latest dist/Onde.apk dist/version.json --clobber
+          if gh release view latest --repo "$REPO" > /dev/null 2>&1; then
+            gh release upload latest dist/Onde.apk dist/version.json --repo "$REPO" --clobber
           else
             gh release create latest dist/Onde.apk dist/version.json \
+              --repo "$REPO" \
               --title "Onde - ultima versione" \
               --notes "APK scaricabile direttamente dal telefono. Tocca Onde.apk, poi consenti l'installazione da questa fonte." \
               --latest
           fi
-          gh release view latest --json url,assets
+          gh release view latest --repo "$REPO" --json url,assets
